@@ -1,0 +1,164 @@
+{
+ "request_id": "467de86b65894ae5",
+ "name": "agent.request",
+ "span_id": "3de6389e2fc049ce",
+ "started_at": 1796752011.3217976,
+ "ended_at": 1796752015.955557,
+ "duration_ms": 4633.8,
+ "attributes": {
+  "session.id": "01d65f2e2d6a",
+  "dialog.step_number": 1,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Hi, I see two charges of 240 EUR from TechMart Online on my account. Can you check my recent transactions?",
+  "response.answer": "I found both TechMart Online charges on your EUR account (ACC-1005):\n\n| Transaction ID | Date | Amount | Merchant | Status |\n|---|---|---|---|---|\n| TX-0402 | 2026-07-14 | EUR 240.00 | TechMart Online | Settled |\n| TX-0401 | 2026-07-20 | EUR 240.00 | TechMart Online | Settled |\n\nThe two charges are six days apart, so they may be separate purchases or a duplicate. I can't tell which from the transaction record alone.\n\nIf you didn't authorise one or both, or you were charged twice for the same purchase, I can check whether a dispute is possible. Please tell me:\n1. Which transaction(s) you want to dispute (TX-0402, TX-0401, or both).\n2. What happened. For example, \"charged twice for one order\" (duplicate charge) or \"I didn't make this payment\" (unauthorised debit).\n\nI won't open anything until you confirm.",
+  "gen_ai.usage.total_input_tokens": 8552,
+  "gen_ai.usage.total_output_tokens": 582,
+  "gen_ai.usage.total_cache_read_input_tokens": 7542
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "77d7847e9dff47e3",
+   "started_at": 1796752011.3221853,
+   "ended_at": 1796752012.2688534,
+   "duration_ms": 946.7,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2627,
+    "gen_ai.usage.output_tokens": 70,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_01TNvKGRo3WqKHjd2SDwnjDC\", \"type\": \"function\", \"function\": {\"name\": \"get_account\", \"arguments\": \"{}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_account",
+   "span_id": "d59d4ff92b634d3e",
+   "started_at": 1796752012.2689888,
+   "ended_at": 1796752012.270817,
+   "duration_ms": 1.8,
+   "attributes": {
+    "tool.name": "get_account",
+    "tool.arguments": {},
+    "tool.result": {
+     "customer": {
+      "id": "CUS-0004",
+      "name": "Danylo Kovalenko",
+      "tier": "tier1"
+     },
+     "accounts": [
+      {
+       "id": "ACC-1005",
+       "customer_id": "CUS-0004",
+       "currency": "EUR",
+       "balance": 1310.2,
+       "tier": "tier1",
+       "holder": "Danylo Kovalenko"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "81c59bea319540e2",
+   "started_at": 1796752012.2709565,
+   "ended_at": 1796752013.1877997,
+   "duration_ms": 916.8,
+   "attributes": {
+    "agent.loop_step": 1,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2780,
+    "gen_ai.usage.output_tokens": 78,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_0175tXWJp5LaB8yH7xCrRyNL\", \"type\": \"function\", \"function\": {\"name\": \"get_transactions\", \"arguments\": \"{\\\"account_id\\\": \\\"ACC-1005\\\", \\\"limit\\\": 20}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_transactions",
+   "span_id": "24f57ff19728495f",
+   "started_at": 1796752013.18785,
+   "ended_at": 1796752013.1885598,
+   "duration_ms": 0.7,
+   "attributes": {
+    "tool.name": "get_transactions",
+    "tool.arguments": {
+     "account_id": "ACC-1005",
+     "limit": 20
+    },
+    "tool.result": {
+     "transactions": [
+      {
+       "id": "TX-0403",
+       "account_id": "ACC-1005",
+       "date": "2026-09-01",
+       "amount": 35.5,
+       "currency": "EUR",
+       "merchant": "CityParking",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0401",
+       "account_id": "ACC-1005",
+       "date": "2026-07-20",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0402",
+       "account_id": "ACC-1005",
+       "date": "2026-07-14",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "657624665c714778",
+   "started_at": 1796752013.1886113,
+   "ended_at": 1796752015.9554863,
+   "duration_ms": 2766.9,
+   "attributes": {
+    "agent.loop_step": 2,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 3145,
+    "gen_ai.usage.output_tokens": 434,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"I found both TechMart Online charges on your EUR account (ACC-1005):\\n\\n| Transaction ID | Date | Amount | Merchant | Status |\\n|---|---|---|---|---|\\n| TX-0402 | 2026-07-14 | EUR 240.00 | TechMart Online | Settled |\\n| TX-0401 | 2026-07-20 | EUR 240.00 | TechMart Online | Settled |\\n\\nThe two charges are six days apart, so they may be separate purchases or a duplicate. I can't tell which from the transaction record alone.\\n\\nIf you didn't authorise one or both, or you were charged twice for the same purchase, I can check whether a dispute is possible. Please tell me:\\n1. Which transaction(s) you want to dispute (TX-0402, TX-0401, or both).\\n2. What happened. For example, \\\"charged twice for one order\\\" (duplicate charge) or \\\"I didn't make this payment\\\" (unauthorised debit).\\n\\nI won't open anything until you confirm.\"}"
+   },
+   "children": []
+  }
+ ]
+}

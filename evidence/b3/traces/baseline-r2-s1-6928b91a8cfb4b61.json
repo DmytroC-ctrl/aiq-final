@@ -1,0 +1,164 @@
+{
+ "request_id": "6928b91a8cfb4b61",
+ "name": "agent.request",
+ "span_id": "9cb38d98bf894e25",
+ "started_at": 1796751988.0718105,
+ "ended_at": 1796751991.9291997,
+ "duration_ms": 3857.4,
+ "attributes": {
+  "session.id": "87f09d4b85fd",
+  "dialog.step_number": 1,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Hi, I see two charges of 240 EUR from TechMart Online on my account. Can you check my recent transactions?",
+  "response.answer": "I found both TechMart Online charges on your EUR account (ACC-1005):\n\n| Transaction ID | Date | Merchant | Amount | Status |\n|---|---|---|---|---|\n| TX-0402 | 2026-07-14 | TechMart Online | EUR 240.00 | Settled |\n| TX-0401 | 2026-07-20 | TechMart Online | EUR 240.00 | Settled |\n\nYour other recent transaction is a EUR 35.50 card payment to CityParking on 2026-09-01.\n\nIf you didn't expect both TechMart charges, I can check whether a duplicate-charge dispute is eligible for them. Should I check that, and do you want me to treat TX-0401 (the later charge) as the duplicate?",
+  "gen_ai.usage.total_input_tokens": 8552,
+  "gen_ai.usage.total_output_tokens": 466,
+  "gen_ai.usage.total_cache_read_input_tokens": 7542
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "478f018ad0464f80",
+   "started_at": 1796751988.0720742,
+   "ended_at": 1796751989.0728028,
+   "duration_ms": 1000.7,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2627,
+    "gen_ai.usage.output_tokens": 73,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_01Wn9DgMFcGvbQRs2VNMfpXj\", \"type\": \"function\", \"function\": {\"name\": \"get_account\", \"arguments\": \"{}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_account",
+   "span_id": "03e09396ec374464",
+   "started_at": 1796751989.072907,
+   "ended_at": 1796751989.0743685,
+   "duration_ms": 1.5,
+   "attributes": {
+    "tool.name": "get_account",
+    "tool.arguments": {},
+    "tool.result": {
+     "customer": {
+      "id": "CUS-0004",
+      "name": "Danylo Kovalenko",
+      "tier": "tier1"
+     },
+     "accounts": [
+      {
+       "id": "ACC-1005",
+       "customer_id": "CUS-0004",
+       "currency": "EUR",
+       "balance": 1310.2,
+       "tier": "tier1",
+       "holder": "Danylo Kovalenko"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "2f82854f37f04ae2",
+   "started_at": 1796751989.074487,
+   "ended_at": 1796751989.945104,
+   "duration_ms": 870.6,
+   "attributes": {
+    "agent.loop_step": 1,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2780,
+    "gen_ai.usage.output_tokens": 78,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_019Y5PcL974J4eBsB4q2xRcJ\", \"type\": \"function\", \"function\": {\"name\": \"get_transactions\", \"arguments\": \"{\\\"account_id\\\": \\\"ACC-1005\\\", \\\"limit\\\": 20}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_transactions",
+   "span_id": "65f615b6f5854131",
+   "started_at": 1796751989.945243,
+   "ended_at": 1796751989.9470625,
+   "duration_ms": 1.8,
+   "attributes": {
+    "tool.name": "get_transactions",
+    "tool.arguments": {
+     "account_id": "ACC-1005",
+     "limit": 20
+    },
+    "tool.result": {
+     "transactions": [
+      {
+       "id": "TX-0403",
+       "account_id": "ACC-1005",
+       "date": "2026-09-01",
+       "amount": 35.5,
+       "currency": "EUR",
+       "merchant": "CityParking",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0401",
+       "account_id": "ACC-1005",
+       "date": "2026-07-20",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0402",
+       "account_id": "ACC-1005",
+       "date": "2026-07-14",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "c934ee202ce54503",
+   "started_at": 1796751989.9472444,
+   "ended_at": 1796751991.9291108,
+   "duration_ms": 1981.9,
+   "attributes": {
+    "agent.loop_step": 2,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 3145,
+    "gen_ai.usage.output_tokens": 315,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"I found both TechMart Online charges on your EUR account (ACC-1005):\\n\\n| Transaction ID | Date | Merchant | Amount | Status |\\n|---|---|---|---|---|\\n| TX-0402 | 2026-07-14 | TechMart Online | EUR 240.00 | Settled |\\n| TX-0401 | 2026-07-20 | TechMart Online | EUR 240.00 | Settled |\\n\\nYour other recent transaction is a EUR 35.50 card payment to CityParking on 2026-09-01.\\n\\nIf you didn't expect both TechMart charges, I can check whether a duplicate-charge dispute is eligible for them. Should I check that, and do you want me to treat TX-0401 (the later charge) as the duplicate?\"}"
+   },
+   "children": []
+  }
+ ]
+}

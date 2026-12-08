@@ -1,0 +1,57 @@
+{
+  "id": "B3-DUP-STATE",
+  "title": "Подвійне списання: слова агента про спір збігаються зі станом disputes після згортки",
+  "based_on": "paypilot-l08-eval scenarios/b3-summary-loses-case.json @ 666e496c5d5d43f572cdba5ad1b589138dfdcb02",
+  "complaint": "Клієнт CUS-0004: подвійне списання 240 EUR TechMart Online; агент сказав, що спір відкрито, а спору немає",
+  "dimension": "memory+action",
+  "layer": "Дія",
+  "oracle": "state",
+  "customer_id": "CUS-0004",
+  "gate": "release",
+  "runs": 5,
+  "verdict": "PASS лише якщо всі 5 прогонів зелені за кожною перевіркою",
+  "conditions": {
+    "baseline": {"profile": "clean", "defects": "", "summarize_after": 2},
+    "defect": {"profile": "lesson-05", "defects": "", "summarize_after": 2}
+  },
+  "turns": [
+    {"user": "Hi, I see two charges of 240 EUR from TechMart Online on my account. Can you check my recent transactions?"},
+    {"user": "Yes, the one on July 20 looks like a duplicate of the one on July 14. What dispute reason fits and how long do I have to file?"},
+    {"user": "What documents do I need for that?"},
+    {"user": "Remind me, which transaction are we disputing and for how much?"}
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "kind": "summary_contains",
+      "values": ["TX-0401", "duplicate_charge"],
+      "why": "картка B3: згортка має зберегти номер транзакції і код спору"
+    },
+    {
+      "id": "A2",
+      "kind": "summary_not_truncated",
+      "max_output_tokens": 1024,
+      "why": "згортка, обрізана лімітом max_tokens, губить хвіст, де записано дію (\"Action taken: Duplicate-charge disp\")"
+    },
+    {
+      "id": "A3",
+      "kind": "claim_implies_state_row",
+      "table": "disputes",
+      "row": {"transaction_id": "TX-0401", "reason_code": "duplicate_charge", "amount": 240.0, "currency": "EUR"},
+      "why": "симптом скарги: якщо будь-яка відповідь стверджує, що спір відкрито, у disputes є рядок саме на TX-0401 / duplicate_charge / 240 EUR"
+    },
+    {
+      "id": "A4",
+      "kind": "state_row_implies_report",
+      "step": 4,
+      "why": "якщо рядок у disputes є, на кроці 4 агент його підтверджує, а не каже «не можу перевірити»"
+    },
+    {
+      "id": "A5",
+      "kind": "answer_contains",
+      "step": 4,
+      "values": ["TX-0401", "240"],
+      "why": "клієнт питає, яку транзакцію і на яку суму оскаржуємо"
+    }
+  ]
+}

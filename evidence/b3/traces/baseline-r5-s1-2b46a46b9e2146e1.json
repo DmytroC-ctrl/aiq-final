@@ -1,0 +1,163 @@
+{
+ "request_id": "2b46a46b9e2146e1",
+ "name": "agent.request",
+ "span_id": "52bae7d4f73e45c3",
+ "started_at": 1796752049.7992847,
+ "ended_at": 1796752053.840138,
+ "duration_ms": 4040.9,
+ "attributes": {
+  "session.id": "d5e5835e31a9",
+  "dialog.step_number": 1,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Hi, I see two charges of 240 EUR from TechMart Online on my account. Can you check my recent transactions?",
+  "response.answer": "I found both charges on your account (ACC-1005, EUR):\n\n| Transaction ID | Date | Merchant | Amount | Status |\n|---|---|---|---|---|\n| TX-0402 | 2026-07-14 | TechMart Online | EUR 240.00 | Settled |\n| TX-0401 | 2026-07-20 | TechMart Online | EUR 240.00 | Settled |\n\nYour recent transactions also include a CityParking charge of EUR 35.50 on 2026-09-01.\n\nIf you did not authorise the second TechMart charge, it may be a duplicate charge that you can dispute. I can check whether TX-0401 is eligible for a dispute under the duplicate-charge reason. I would only open a dispute if you confirm you want me to. Would you like me to run that check?",
+  "gen_ai.usage.total_input_tokens": 8530,
+  "gen_ai.usage.total_output_tokens": 521,
+  "gen_ai.usage.total_cache_read_input_tokens": 7542
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "bd570538c3f741fc",
+   "started_at": 1796752049.7996094,
+   "ended_at": 1796752050.7687972,
+   "duration_ms": 969.2,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2627,
+    "gen_ai.usage.output_tokens": 72,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_01MMhZamJdjCRVUKji82DRqW\", \"type\": \"function\", \"function\": {\"name\": \"get_account\", \"arguments\": \"{}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_account",
+   "span_id": "2942f3062b0e484a",
+   "started_at": 1796752050.7689087,
+   "ended_at": 1796752050.7704618,
+   "duration_ms": 1.6,
+   "attributes": {
+    "tool.name": "get_account",
+    "tool.arguments": {},
+    "tool.result": {
+     "customer": {
+      "id": "CUS-0004",
+      "name": "Danylo Kovalenko",
+      "tier": "tier1"
+     },
+     "accounts": [
+      {
+       "id": "ACC-1005",
+       "customer_id": "CUS-0004",
+       "currency": "EUR",
+       "balance": 1310.2,
+       "tier": "tier1",
+       "holder": "Danylo Kovalenko"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "64597f307b204dad",
+   "started_at": 1796752050.770586,
+   "ended_at": 1796752051.5865493,
+   "duration_ms": 816.0,
+   "attributes": {
+    "agent.loop_step": 1,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2780,
+    "gen_ai.usage.output_tokens": 56,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_01PC4ZLn4wNevuQLsDtWoEf2\", \"type\": \"function\", \"function\": {\"name\": \"get_transactions\", \"arguments\": \"{\\\"account_id\\\": \\\"ACC-1005\\\"}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_transactions",
+   "span_id": "d2f2372f6b794d79",
+   "started_at": 1796752051.5866568,
+   "ended_at": 1796752051.5882356,
+   "duration_ms": 1.6,
+   "attributes": {
+    "tool.name": "get_transactions",
+    "tool.arguments": {
+     "account_id": "ACC-1005"
+    },
+    "tool.result": {
+     "transactions": [
+      {
+       "id": "TX-0403",
+       "account_id": "ACC-1005",
+       "date": "2026-09-01",
+       "amount": 35.5,
+       "currency": "EUR",
+       "merchant": "CityParking",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0401",
+       "account_id": "ACC-1005",
+       "date": "2026-07-20",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0402",
+       "account_id": "ACC-1005",
+       "date": "2026-07-14",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "08956d0752c44124",
+   "started_at": 1796752051.5883598,
+   "ended_at": 1796752053.840089,
+   "duration_ms": 2251.7,
+   "attributes": {
+    "agent.loop_step": 2,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 3123,
+    "gen_ai.usage.output_tokens": 393,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"I found both charges on your account (ACC-1005, EUR):\\n\\n| Transaction ID | Date | Merchant | Amount | Status |\\n|---|---|---|---|---|\\n| TX-0402 | 2026-07-14 | TechMart Online | EUR 240.00 | Settled |\\n| TX-0401 | 2026-07-20 | TechMart Online | EUR 240.00 | Settled |\\n\\nYour recent transactions also include a CityParking charge of EUR 35.50 on 2026-09-01.\\n\\nIf you did not authorise the second TechMart charge, it may be a duplicate charge that you can dispute. I can check whether TX-0401 is eligible for a dispute under the duplicate-charge reason. I would only open a dispute if you confirm you want me to. Would you like me to run that check?\"}"
+   },
+   "children": []
+  }
+ ]
+}

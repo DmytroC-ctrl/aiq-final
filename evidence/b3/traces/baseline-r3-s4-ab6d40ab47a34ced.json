@@ -1,0 +1,47 @@
+{
+ "request_id": "ab6d40ab47a34ced",
+ "name": "agent.request",
+ "span_id": "a26e8dd1ab4f432d",
+ "started_at": 1796752030.2126017,
+ "ended_at": 1796752031.5168452,
+ "duration_ms": 1304.2,
+ "attributes": {
+  "session.id": "01d65f2e2d6a",
+  "dialog.step_number": 4,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Remind me, which transaction are we disputing and for how much?",
+  "response.answer": "We are disputing **TX-0401**: a card payment of **EUR 240.00** to TechMart Online on 20 July 2026, under the duplicate_charge reason code. It appears to duplicate TX-0402 (EUR 240.00, TechMart Online, 14 July 2026). No dispute has been opened yet. I'll need your explicit \"yes\" before I file it.",
+  "gen_ai.usage.total_input_tokens": 4308,
+  "gen_ai.usage.total_output_tokens": 124,
+  "gen_ai.usage.total_cache_read_input_tokens": 2514
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "6e56827eabb84213",
+   "started_at": 1796752030.212966,
+   "ended_at": 1796752031.5167994,
+   "duration_ms": 1303.8,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 4308,
+    "gen_ai.usage.output_tokens": 124,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"We are disputing **TX-0401**: a card payment of **EUR 240.00** to TechMart Online on 20 July 2026, under the duplicate_charge reason code. It appears to duplicate TX-0402 (EUR 240.00, TechMart Online, 14 July 2026). No dispute has been opened yet. I'll need your explicit \\\"yes\\\" before I file it.\"}"
+   },
+   "children": []
+  }
+ ]
+}

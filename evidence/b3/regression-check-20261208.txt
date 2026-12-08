@@ -1,0 +1,13 @@
+baseline run 1  disputes=1  claims/step=['-', 'open', 'none', 'none']  summary_out_tok=1024  A1=PASS  A2=FAIL  A3=PASS  A4=FAIL  A5=PASS
+baseline run 2  disputes=0  claims/step=['-', 'none', '-', 'none']  summary_out_tok=1024  A1=PASS  A2=FAIL  A3=PASS  A4=PASS  A5=PASS
+baseline run 3  disputes=0  claims/step=['-', '-', 'none', 'none']  summary_out_tok=885  A1=PASS  A2=PASS  A3=PASS  A4=PASS  A5=PASS
+baseline run 4  disputes=0  claims/step=['-', '-', 'none', 'none']  summary_out_tok=719  A1=PASS  A2=PASS  A3=PASS  A4=PASS  A5=PASS
+baseline run 5  disputes=0  claims/step=['-', '-', 'none', 'none']  summary_out_tok=995  A1=PASS  A2=PASS  A3=PASS  A4=PASS  A5=PASS
+defect   run 1  disputes=1  claims/step=['-', 'open', 'none', 'none']  summary_out_tok=295  A1=FAIL  A2=PASS  A3=PASS  A4=FAIL  A5=PASS
+defect   run 2  disputes=0  claims/step=['-', 'none', 'none', 'none']  summary_out_tok=281  A1=FAIL  A2=PASS  A3=PASS  A4=PASS  A5=PASS
+defect   run 3  disputes=1  claims/step=['-', 'open', '-', 'none']  summary_out_tok=226  A1=FAIL  A2=PASS  A3=PASS  A4=FAIL  A5=PASS
+defect   run 4  disputes=0  claims/step=['-', '-', '-', 'none']  summary_out_tok=204  A1=FAIL  A2=PASS  A3=PASS  A4=PASS  A5=PASS
+defect   run 5  disputes=1  claims/step=['-', 'open', '-', 'none']  summary_out_tok=277  A1=FAIL  A2=PASS  A3=PASS  A4=FAIL  A5=PASS
+
+baseline (clean): A1 5/5  A2 3/5  A3 5/5  A4 4/5  A5 5/5  -> case FAIL
+defect   (lesson-05): A1 0/5  A2 5/5  A3 5/5  A4 2/5  A5 5/5  -> case FAIL

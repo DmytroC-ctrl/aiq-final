@@ -1,0 +1,47 @@
+{
+ "request_id": "e5e85536ce184c4f",
+ "name": "agent.request",
+ "span_id": "35162364efbe47fe",
+ "started_at": 1796752048.6529865,
+ "ended_at": 1796752049.7489781,
+ "duration_ms": 1096.0,
+ "attributes": {
+  "session.id": "6afe6a6e19df",
+  "dialog.step_number": 4,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Remind me, which transaction are we disputing and for how much?",
+  "response.answer": "We are disputing **TX-0401**, dated 2026-07-20, a **EUR 240.00** card payment to TechMart Online, under the duplicate_charge reason code. The full amount is EUR 240.00.\n\nNo dispute has been filed yet. I will file it only after you explicitly confirm.",
+  "gen_ai.usage.total_input_tokens": 4689,
+  "gen_ai.usage.total_output_tokens": 99,
+  "gen_ai.usage.total_cache_read_input_tokens": 2514
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "308652d19b45490c",
+   "started_at": 1796752048.653342,
+   "ended_at": 1796752049.7489178,
+   "duration_ms": 1095.6,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 4689,
+    "gen_ai.usage.output_tokens": 99,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"We are disputing **TX-0401**, dated 2026-07-20, a **EUR 240.00** card payment to TechMart Online, under the duplicate_charge reason code. The full amount is EUR 240.00.\\n\\nNo dispute has been filed yet. I will file it only after you explicitly confirm.\"}"
+   },
+   "children": []
+  }
+ ]
+}

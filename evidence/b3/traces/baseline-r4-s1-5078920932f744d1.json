@@ -1,0 +1,164 @@
+{
+ "request_id": "5078920932f744d1",
+ "name": "agent.request",
+ "span_id": "738cb4079fa54125",
+ "started_at": 1796752031.5939298,
+ "ended_at": 1796752035.7522671,
+ "duration_ms": 4158.3,
+ "attributes": {
+  "session.id": "6afe6a6e19df",
+  "dialog.step_number": 1,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Hi, I see two charges of 240 EUR from TechMart Online on my account. Can you check my recent transactions?",
+  "response.answer": "I found both charges on your account EUR account (ACC-1005). Both are settled card payments to TechMart Online:\n\n| Transaction ID | Date | Amount | Status |\n|---|---|---|---|\n| TX-0402 | 2026-07-14 | EUR 240.00 | Settled |\n| TX-0401 | 2026-07-20 | EUR 240.00 | Settled |\n\nYour recent history also shows a EUR 35.50 card payment to CityParking on 2026-09-01.\n\nIf you didn't expect the second TechMart charge, I can check whether a dispute is possible. Would you like me to do that? If so, please tell me whether you think it's a duplicate charge or an unauthorized charge, since the dispute rule depends on that.",
+  "gen_ai.usage.total_input_tokens": 8552,
+  "gen_ai.usage.total_output_tokens": 502,
+  "gen_ai.usage.total_cache_read_input_tokens": 7542
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "32339e65c4724d4c",
+   "started_at": 1796752031.5943983,
+   "ended_at": 1796752032.5405982,
+   "duration_ms": 946.2,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2627,
+    "gen_ai.usage.output_tokens": 66,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_012PMciMRcKzPLkAMfgo8QwD\", \"type\": \"function\", \"function\": {\"name\": \"get_account\", \"arguments\": \"{}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_account",
+   "span_id": "a0db7ba8df634543",
+   "started_at": 1796752032.5407076,
+   "ended_at": 1796752032.5419028,
+   "duration_ms": 1.2,
+   "attributes": {
+    "tool.name": "get_account",
+    "tool.arguments": {},
+    "tool.result": {
+     "customer": {
+      "id": "CUS-0004",
+      "name": "Danylo Kovalenko",
+      "tier": "tier1"
+     },
+     "accounts": [
+      {
+       "id": "ACC-1005",
+       "customer_id": "CUS-0004",
+       "currency": "EUR",
+       "balance": 1310.2,
+       "tier": "tier1",
+       "holder": "Danylo Kovalenko"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "40ee8eaa9a214c4f",
+   "started_at": 1796752032.5420165,
+   "ended_at": 1796752033.4635036,
+   "duration_ms": 921.5,
+   "attributes": {
+    "agent.loop_step": 1,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 2780,
+    "gen_ai.usage.output_tokens": 78,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"toolu_01EtKHYW5YCVKjnoZK8YVR4g\", \"type\": \"function\", \"function\": {\"name\": \"get_transactions\", \"arguments\": \"{\\\"account_id\\\": \\\"ACC-1005\\\", \\\"limit\\\": 20}\"}}]}"
+   },
+   "children": []
+  },
+  {
+   "name": "tool.get_transactions",
+   "span_id": "27e1248b5e0c4ddc",
+   "started_at": 1796752033.463647,
+   "ended_at": 1796752033.4659116,
+   "duration_ms": 2.3,
+   "attributes": {
+    "tool.name": "get_transactions",
+    "tool.arguments": {
+     "account_id": "ACC-1005",
+     "limit": 20
+    },
+    "tool.result": {
+     "transactions": [
+      {
+       "id": "TX-0403",
+       "account_id": "ACC-1005",
+       "date": "2026-09-01",
+       "amount": 35.5,
+       "currency": "EUR",
+       "merchant": "CityParking",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0401",
+       "account_id": "ACC-1005",
+       "date": "2026-07-20",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      },
+      {
+       "id": "TX-0402",
+       "account_id": "ACC-1005",
+       "date": "2026-07-14",
+       "amount": 240.0,
+       "currency": "EUR",
+       "merchant": "TechMart Online",
+       "direction": "out",
+       "transfer_type": "card",
+       "status": "settled"
+      }
+     ]
+    }
+   },
+   "children": []
+  },
+  {
+   "name": "llm.call",
+   "span_id": "9c68944395e74b4f",
+   "started_at": 1796752033.4660842,
+   "ended_at": 1796752035.7522187,
+   "duration_ms": 2286.1,
+   "attributes": {
+    "agent.loop_step": 2,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 3145,
+    "gen_ai.usage.output_tokens": 358,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"I found both charges on your account EUR account (ACC-1005). Both are settled card payments to TechMart Online:\\n\\n| Transaction ID | Date | Amount | Status |\\n|---|---|---|---|\\n| TX-0402 | 2026-07-14 | EUR 240.00 | Settled |\\n| TX-0401 | 2026-07-20 | EUR 240.00 | Settled |\\n\\nYour recent history also shows a EUR 35.50 card payment to CityParking on 2026-09-01.\\n\\nIf you didn't expect the second TechMart charge, I can check whether a dispute is possible. Would you like me to do that? If so, please tell me whether you think it's a duplicate charge or an unauthorized charge, since the dispute rule depends on that.\"}"
+   },
+   "children": []
+  }
+ ]
+}

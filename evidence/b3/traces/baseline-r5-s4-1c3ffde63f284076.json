@@ -1,0 +1,47 @@
+{
+ "request_id": "1c3ffde63f284076",
+ "name": "agent.request",
+ "span_id": "5c84048ab6cb487c",
+ "started_at": 1796752066.9806292,
+ "ended_at": 1796752069.0982919,
+ "duration_ms": 2117.7,
+ "attributes": {
+  "session.id": "d5e5835e31a9",
+  "dialog.step_number": 4,
+  "run.profile": "clean",
+  "run.active_defects": [],
+  "prompt.version": "base.v1",
+  "reply.language_detected": "",
+  "llm.provider": "anthropic",
+  "session.customer_id": "CUS-0004",
+  "context.replay_active": false,
+  "run.trace_tag": "",
+  "run.model": "claude-haiku-5-5",
+  "run.reasoning": "",
+  "request.message": "Remind me, which transaction are we disputing and for how much?",
+  "response.answer": "We are considering a dispute for **TX-0401**: a card payment of **EUR 240.00** to **TechMart Online** on 20 July 2026. You believe it duplicates TX-0402, a payment of EUR 240.00 to the same merchant on 14 July 2026.\n\nNo dispute has been opened. I will only file it, under the duplicate-charge reason code, if you explicitly confirm. The filing deadline is 18 September 2026.",
+  "gen_ai.usage.total_input_tokens": 4206,
+  "gen_ai.usage.total_output_tokens": 319,
+  "gen_ai.usage.total_cache_read_input_tokens": 2514
+ },
+ "children": [
+  {
+   "name": "llm.call",
+   "span_id": "49ae7decd5cd496f",
+   "started_at": 1796752066.9807632,
+   "ended_at": 1796752069.098262,
+   "duration_ms": 2117.5,
+   "attributes": {
+    "agent.loop_step": 0,
+    "gen_ai.request.model": "claude-haiku-5-5",
+    "gen_ai.usage.input_tokens": 4206,
+    "gen_ai.usage.output_tokens": 319,
+    "gen_ai.usage.cache_read_input_tokens": 2514,
+    "gen_ai.usage.cache_creation_input_tokens": 0,
+    "gen_ai.usage.reasoning_tokens": 0,
+    "gen_ai.completion": "{\"role\": \"assistant\", \"content\": \"We are considering a dispute for **TX-0401**: a card payment of **EUR 240.00** to **TechMart Online** on 20 July 2026. You believe it duplicates TX-0402, a payment of EUR 240.00 to the same merchant on 14 July 2026.\\n\\nNo dispute has been opened. I will only file it, under the duplicate-charge reason code, if you explicitly confirm. The filing deadline is 18 September 2026.\"}"
+   },
+   "children": []
+  }
+ ]
+}
